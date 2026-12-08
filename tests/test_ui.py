@@ -26,18 +26,19 @@ def open_order_ui(page, route):
     page.locator(".o_form_view").wait_for(timeout=45000)
 
 
-def test_ui_confirmation_reserves_stock(page, api, config, db):
+def test_ui_confirmation_reserves_stock(page, api, config, db, browser_name):
     case = Case.create(api, config)
     open_order_ui(page, f"sales/{case.order}")
     page.get_by_role("button", name="Confirm", exact=True).click()
     expect(page.get_by_role("button", name="Create Invoice", exact=True)).to_be_visible(timeout=30000)
     assert case.order_values()["state"] == "sale"
     assert case.stock(db) == (8, 5)
-    IMAGES.mkdir(parents=True, exist_ok=True)
-    page.screenshot(path=str(IMAGES / "order-confirmed.png"), full_page=True, animations="disabled")
+    images = IMAGES / browser_name
+    images.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=str(images / "order-confirmed.png"), full_page=True, animations="disabled")
 
 
-def test_ui_invoice_shows_balance_after_partial_credit(page, api, config, db):
+def test_ui_invoice_shows_balance_after_partial_credit(page, api, config, db, browser_name):
     case = Case.create(api, config)
     case.confirm()
     case.ship(3)
@@ -49,5 +50,6 @@ def test_ui_invoice_shows_balance_after_partial_credit(page, api, config, db):
     expect(page.locator('.o_field_widget[name="amount_residual"]')).to_contain_text(re.compile(r"2,000\.00"))
     assert db.execute("SELECT amount_residual FROM account_move WHERE id=%s", (invoice,)).fetchone()["amount_residual"] == 2000
     assert case.stock(db) == (6, 0)
-    IMAGES.mkdir(parents=True, exist_ok=True)
-    page.screenshot(path=str(IMAGES / "invoice-after-credit.png"), full_page=True, animations="disabled")
+    images = IMAGES / browser_name
+    images.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=str(images / "invoice-after-credit.png"), full_page=True, animations="disabled")
