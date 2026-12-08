@@ -1,0 +1,133 @@
+{
+  "captured_at_utc": "2026-12-08T14:56:04.532267+00:00",
+  "product": "Odoo Community 19.0-20261203",
+  "method": "automated JSON-2 + read-only PostgreSQL",
+  "currency": "USD",
+  "taxes": "none in this synthetic case",
+  "ids": {
+    "product": 80,
+    "order": 80,
+    "line": 80,
+    "delivery": 129,
+    "cancelled_backorder": 130,
+    "return": 131,
+    "invoice": 50,
+    "credit": 51
+  },
+  "stages": [
+    {
+      "stage": "draft",
+      "on_hand": 8.0,
+      "reserved": 0.0,
+      "ordered": 5.0,
+      "delivered_net": 0.0,
+      "invoiced_net": 0.0
+    },
+    {
+      "stage": "confirmed",
+      "on_hand": 8.0,
+      "reserved": 5.0,
+      "ordered": 5.0,
+      "delivered_net": 0.0,
+      "invoiced_net": 0.0
+    },
+    {
+      "stage": "partially_shipped",
+      "on_hand": 5.0,
+      "reserved": 2.0,
+      "ordered": 5.0,
+      "delivered_net": 3.0,
+      "invoiced_net": 0.0
+    },
+    {
+      "stage": "remainder_cancelled",
+      "on_hand": 5.0,
+      "reserved": 0.0,
+      "ordered": 5.0,
+      "delivered_net": 3.0,
+      "invoiced_net": 0.0
+    },
+    {
+      "stage": "invoiced",
+      "on_hand": 5.0,
+      "reserved": 0.0,
+      "ordered": 5.0,
+      "delivered_net": 3.0,
+      "invoiced_net": 3.0
+    },
+    {
+      "stage": "goods_returned_no_credit_yet",
+      "on_hand": 6.0,
+      "reserved": 0.0,
+      "ordered": 5.0,
+      "delivered_net": 2.0,
+      "invoiced_net": 3.0
+    },
+    {
+      "stage": "credit_posted",
+      "on_hand": 6.0,
+      "reserved": 0.0,
+      "ordered": 5.0,
+      "delivered_net": 2.0,
+      "invoiced_net": 2.0
+    }
+  ],
+  "documents": [
+    {
+      "id": 50,
+      "move_type": "out_invoice",
+      "state": "posted",
+      "amount_total": 3000.0,
+      "amount_residual": 2000.0,
+      "reversed_entry_id": null
+    },
+    {
+      "id": 51,
+      "move_type": "out_refund",
+      "state": "posted",
+      "amount_total": 1000.0,
+      "amount_residual": 0.0,
+      "reversed_entry_id": 50
+    }
+  ],
+  "stock_moves": [
+    {
+      "id": 208,
+      "state": "done",
+      "product_uom_qty": 8.0,
+      "quantity": 8.0,
+      "source_usage": "inventory",
+      "destination_usage": "internal",
+      "origin_returned_move_id": null
+    },
+    {
+      "id": 209,
+      "state": "done",
+      "product_uom_qty": 3.0,
+      "quantity": 3.0,
+      "source_usage": "internal",
+      "destination_usage": "customer",
+      "origin_returned_move_id": null
+    },
+    {
+      "id": 210,
+      "state": "cancel",
+      "product_uom_qty": 2.0,
+      "quantity": 0.0,
+      "source_usage": "internal",
+      "destination_usage": "customer",
+      "origin_returned_move_id": null
+    },
+    {
+      "id": 211,
+      "state": "done",
+      "product_uom_qty": 1.0,
+      "quantity": 1.0,
+      "source_usage": "customer",
+      "destination_usage": "internal",
+      "origin_returned_move_id": 209
+    }
+  ],
+  "result": "passed",
+  "real_payment_performed": false
+}
