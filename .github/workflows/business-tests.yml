@@ -1,10 +1,14 @@
 name: Odoo business workflow QA
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   business:
     runs-on: ubuntu-latest
@@ -18,15 +22,24 @@ jobs:
       - name: Install test dependencies
         run: |
           python -m pip install -r requirements.txt
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox
+      - name: Prove expected offline failure capture separately
+        run: python scripts/verify_failure_capture.py
       - name: Initialize clean Community database
         run: python scripts/lab.py init
       - name: Prepare synthetic users and accounting
         run: python scripts/lab.py seed
       - name: Run unit API SQL and browser tests
-        run: python -m pytest -q --browser chromium --junitxml=reports/junit.xml
+        run: python -m pytest -q --browser chromium --junitxml=reports/junit.xml --html=reports/business-report.html --self-contained-html
+      - name: Verify the order confirmation smoke in Firefox
+        run: python -m pytest -q tests/test_ui.py -k confirmation --browser firefox --output=test-results-firefox --junitxml=reports/firefox-junit.xml --html=reports/firefox-report.html --self-contained-html
       - name: Reproduce business case and export safe evidence
         run: python scripts/run_demo.py --output-dir reports/demo
+      - name: Export reduced failure diagnostics without auth DOM or network data
+        if: always()
+        run: |
+          python scripts/export_browser_diagnostics.py --source test-results --output-dir reports/browser-diagnostics/chromium
+          python scripts/export_browser_diagnostics.py --source test-results-firefox --output-dir reports/browser-diagnostics/firefox
       - name: Upload this run's results only
         if: always()
         uses: actions/upload-artifact@v4
@@ -34,9 +47,25 @@ jobs:
           name: business-qa-results
           path: |
             reports/junit.xml
+            reports/business-report.html
+            reports/firefox-junit.xml
+            reports/firefox-report.html
             reports/demo/business-run.json
-            reports/ui/*.png
+            reports/concurrent-reservations.json
+            reports/ui/**/*.png
+            reports/browser-diagnostics/
           if-no-files-found: warn
+      - name: Publish the explicitly labelled capture proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-failure-capture-proof
+          path: |
+            reports/failure-probe/capture-proof.json
+            reports/failure-probe/run-*/junit.xml
+            reports/failure-probe/run-*/report.html
+            reports/failure-probe/run-*/publishable/
+          if-no-files-found: error
       - name: Stop the dedicated lab
         if: always()
         run: python scripts/lab.py stop
