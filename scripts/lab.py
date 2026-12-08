@@ -20,6 +20,8 @@ if __name__ == "__main__":
     elif action == "seed":
         compose("run", "--rm", "-T", "odoo", "odoo", "shell", "-d", "odoo_qa", "--no-http",
                 input=(ROOT / "scripts/seed.py").read_bytes())
+        # A separate shell process changes groups; recreate web workers to clear ACL caches.
+        compose("up", "-d", "--force-recreate", "odoo")
     elif action == "up":
         compose("up", "-d")
     elif action == "stop":

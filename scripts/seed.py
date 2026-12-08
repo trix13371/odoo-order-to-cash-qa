@@ -38,12 +38,13 @@ partner.write({"property_account_receivable_id": accounts["receivable"].id,
                "property_account_payable_id": accounts["payable"].id})
 
 roles = {
-    "operator": ["sales_team.group_sale_manager", "stock.group_stock_manager", "account.group_account_manager"],
+    "operator": ["sales_team.group_sale_manager", "stock.group_stock_manager", "account.group_account_manager", "product.group_product_manager"],
     "sales": ["sales_team.group_sale_salesman"],
     "warehouse": ["stock.group_stock_user"],
     "accountant": ["account.group_account_invoice"],
 }
 keys = {}
+user_ids = {}
 for name, groups in roles.items():
     login = f"qa_{name}"
     user = ensure("res.users", [("login", "=", login)], {
@@ -52,6 +53,8 @@ for name, groups in roles.items():
         "company_ids": [(6, 0, [company.id])],
         "group_ids": [(6, 0, [env.ref("base.group_user").id] + [env.ref(g).id for g in groups])],
     })
+    user.write({"group_ids": [(6, 0, [env.ref("base.group_user").id] + [env.ref(g).id for g in groups])]})
+    user_ids[name] = user.id
     env["res.users.apikeys"].sudo().search([
         ("user_id", "=", user.id), ("name", "=", "QA local lab")]).unlink()
     keys[name] = env["res.users.apikeys"].with_user(user)._generate(
@@ -66,7 +69,7 @@ env.cr.execute("GRANT USAGE ON SCHEMA public TO qa_reader")
 env.cr.execute("GRANT SELECT ON ALL TABLES IN SCHEMA public TO qa_reader")
 env.cr.execute("ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO qa_reader")
 env.cr.commit()
-config = {"keys": keys, "partner_id": partner.id, "journal_id": journal.id,
+config = {"keys": keys, "user_ids": user_ids, "partner_id": partner.id, "journal_id": journal.id,
           "income_account_id": accounts["income"].id, "company_id": company.id,
           "stock_location_id": env.ref("stock.stock_location_stock").id}
 Path("/mnt/qa-private/keys.json").write_text(json.dumps(config), encoding="utf-8")
