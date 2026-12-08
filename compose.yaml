@@ -27,7 +27,6 @@ services:
     volumes:
       - app-data:/var/lib/odoo
       - ./scripts:/mnt/qa-scripts:ro
-      - ./.auth:/mnt/qa-private
     depends_on:
       db:
         condition: service_healthy

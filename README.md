@@ -26,6 +26,7 @@
 - [Сквозной API/SQL-тест](tests/test_business.py) и [ограничения ролей](tests/test_roles_and_integrity.py).
 - [Поэтапный JSON-отчёт](evidence/business-run.json): складские движения, счёт, credit note и связи документов.
 - [GitHub Actions](https://github.com/trix13371/odoo-order-to-cash-qa/actions): новый стенд и отчёты каждого запуска.
+- [Разбор проекта для собеседования](docs/walkthrough.md): объяснение бизнес-состояний и маршрут самостоятельного изучения.
 
 ## Что показывает проект
 

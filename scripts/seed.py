@@ -1,7 +1,6 @@
 """Run inside `odoo shell`; only prepare the dedicated synthetic QA database."""
 import json
 from datetime import datetime, timedelta
-from pathlib import Path
 
 assert env.cr.dbname == "odoo_qa"
 company = env.company
@@ -72,5 +71,5 @@ env.cr.commit()
 config = {"keys": keys, "user_ids": user_ids, "partner_id": partner.id, "journal_id": journal.id,
           "income_account_id": accounts["income"].id, "company_id": company.id,
           "stock_location_id": env.ref("stock.stock_location_stock").id}
-Path("/mnt/qa-private/keys.json").write_text(json.dumps(config), encoding="utf-8")
-print("Prepared QA company, accounting, four synthetic users and read-only SQL role. Keys saved privately.")
+# lab.py captures stdout privately and writes as the host user; no writable bind mount.
+print("QA_PRIVATE_CONFIG=" + json.dumps(config))
