@@ -33,4 +33,4 @@ XFAIL **не считается passed**. JUnit представляет его 
 python -m pytest -q tests/test_concurrent_reservations.py -k simultaneous --runxfail --junitxml=reports/bug-reservation-repro.xml
 ```
 
-Ожидаемый при воспроизведении exit code — 1. Свежий reports/concurrent-reservations.json фиксирует stock/reserve и конкретные ID. Планировщик ОС/БД влияет на воспроизводимость; перекрытие HTTP не доказывает принудительное чередование SQL-блокировок. Ни запросы напрямую к рабочей ERP, ни запись бизнес-состояния SQL не используются.
+Ожидаемый при воспроизведении exit code - 1. Свежий reports/concurrent-reservations.json фиксирует stock/reserve и конкретные ID. Планировщик ОС/БД влияет на воспроизводимость; перекрытие HTTP не доказывает принудительное чередование SQL-блокировок. Ни запросы напрямую к рабочей ERP, ни запись бизнес-состояния SQL не используются.
