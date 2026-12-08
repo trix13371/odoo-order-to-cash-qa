@@ -1,0 +1,36 @@
+name: odoo-order-to-cash-qa
+services:
+  db:
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: local_qa_database_only
+    ports:
+      - 127.0.0.1:55439:5432
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U odoo -d postgres]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  odoo:
+    image: odoo:19.0-20261203@sha256:bbd1adfd309c51fe0f37bb5393cd7af7daf4b0618abffefea7809659a33d73a0
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: local_qa_database_only
+    command: [odoo, -d, odoo_qa, --db-filter=^odoo_qa$, --no-database-list]
+    ports:
+      - 127.0.0.1:8097:8069
+    volumes:
+      - app-data:/var/lib/odoo
+      - ./scripts:/mnt/qa-scripts:ro
+      - ./.auth:/mnt/qa-private
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db-data:
+  app-data:
