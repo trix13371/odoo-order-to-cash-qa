@@ -1,6 +1,5 @@
 """Manage only this repository's local Docker Compose lab."""
 from pathlib import Path
-from http.client import RemoteDisconnected
 import json
 import subprocess
 import sys
@@ -23,7 +22,7 @@ def wait_for_app():
                 if response.status == 200:
                     print("Odoo QA login is ready on localhost:8097")
                     return
-        except (urllib.error.URLError, TimeoutError, RemoteDisconnected):
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
             pass
         time.sleep(1)
     raise RuntimeError("The local Odoo QA service did not become ready in 90 seconds")

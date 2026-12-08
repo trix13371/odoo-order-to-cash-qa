@@ -1,18 +1,18 @@
 {
-  "captured_at_utc": "2026-12-08T14:45:40.282547+00:00",
+  "captured_at_utc": "2026-12-08T14:56:04.532267+00:00",
   "product": "Odoo Community 19.0-20261203",
   "method": "automated JSON-2 + read-only PostgreSQL",
   "currency": "USD",
   "taxes": "none in this synthetic case",
   "ids": {
-    "product": 37,
-    "order": 37,
-    "line": 37,
-    "delivery": 60,
-    "cancelled_backorder": 61,
-    "return": 62,
-    "invoice": 24,
-    "credit": 25
+    "product": 80,
+    "order": 80,
+    "line": 80,
+    "delivery": 129,
+    "cancelled_backorder": 130,
+    "return": 131,
+    "invoice": 50,
+    "credit": 51
   },
   "stages": [
     {
@@ -74,7 +74,7 @@
   ],
   "documents": [
     {
-      "id": 24,
+      "id": 50,
       "move_type": "out_invoice",
       "state": "posted",
       "amount_total": 3000.0,
@@ -82,17 +82,17 @@
       "reversed_entry_id": null
     },
     {
-      "id": 25,
+      "id": 51,
       "move_type": "out_refund",
       "state": "posted",
       "amount_total": 1000.0,
       "amount_residual": 0.0,
-      "reversed_entry_id": 24
+      "reversed_entry_id": 50
     }
   ],
   "stock_moves": [
     {
-      "id": 96,
+      "id": 208,
       "state": "done",
       "product_uom_qty": 8.0,
       "quantity": 8.0,
@@ -101,7 +101,7 @@
       "origin_returned_move_id": null
     },
     {
-      "id": 97,
+      "id": 209,
       "state": "done",
       "product_uom_qty": 3.0,
       "quantity": 3.0,
@@ -110,7 +110,7 @@
       "origin_returned_move_id": null
     },
     {
-      "id": 98,
+      "id": 210,
       "state": "cancel",
       "product_uom_qty": 2.0,
       "quantity": 0.0,
@@ -119,13 +119,13 @@
       "origin_returned_move_id": null
     },
     {
-      "id": 99,
+      "id": 211,
       "state": "done",
       "product_uom_qty": 1.0,
       "quantity": 1.0,
       "source_usage": "customer",
       "destination_usage": "internal",
-      "origin_returned_move_id": 97
+      "origin_returned_move_id": 209
     }
   ],
   "result": "passed",
