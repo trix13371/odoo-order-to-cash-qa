@@ -26,13 +26,14 @@
 - [Сквозной API/SQL-тест](tests/test_business.py) и [ограничения ролей](tests/test_roles_and_integrity.py).
 - [Поэтапный JSON-отчёт](evidence/business-run.json): складские движения, счёт, credit note и связи документов.
 - [GitHub Actions](https://github.com/trix13371/odoo-order-to-cash-qa/actions): новый стенд и отчёты каждого запуска.
+- [Открытый дефект конкуренции](docs/bug-concurrent-reservation.md) и [диагностика браузерных падений](docs/browser-diagnostics.md).
 - [Разбор проекта для собеседования](docs/walkthrough.md): объяснение бизнес-состояний и маршрут самостоятельного изучения.
 
 ## Что показывает проект
 
 Переходы состояний заказа/поставок, проверку побочных эффектов после отказа, повторные запросы без двойного списания, изменение ожидаемого поведения при смене политики счёта, положительные и отрицательные проверки ролей. SQL читает фактическое состояние отдельным пользователем без права UPDATE. UI-тест подтверждает заказ кнопкой и отдельно проверяет остаток счёта после корректировки.
 
-Текущий набор: **22 теста = 6 малых тестов клиента/запуска стенда + 14 интеграционных + 2 браузерных**. Это размер набора, не процент покрытия Odoo. Ручной исследовательский маршрут подготовлен [отдельно](docs/manual-charter.md) и ещё не отмечен как выполненный.
+Расширенный набор: **25 passed + 1 strict XFAIL**. Успешные: 8 малых тестов клиента/запуска/экспорта, 15 интеграционных и 2 браузерных. Известное падение — [параллельное резервирование 10 единиц при остатке 8](docs/bug-concurrent-reservation.md); оно исполняется и не считается passed. Firefox smoke (1 запуск) и offline capture проверяются отдельно. Это размер набора, не процент покрытия Odoo. Личный ручной маршрут владельца подготовлен [отдельно](docs/manual-charter.md).
 
 ## Запуск
 
@@ -48,7 +49,7 @@ python -m venv .venv
 
 ```bash
 python -m pip install -r requirements.txt
-python -m playwright install chromium
+python -m playwright install chromium firefox
 python scripts/lab.py init
 python scripts/lab.py seed
 python -m pytest -q --browser chromium --junitxml=reports/junit.xml

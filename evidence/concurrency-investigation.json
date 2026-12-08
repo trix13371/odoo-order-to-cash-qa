@@ -1,0 +1,283 @@
+[
+  {
+    "mode": "sequential",
+    "product_id": 86,
+    "orders": [
+      91,
+      92
+    ],
+    "stock": [
+      8.0,
+      8.0
+    ],
+    "requests": [
+      {
+        "order": 91,
+        "status": 200,
+        "started": 268126.5512892,
+        "finished": 268126.6486458
+      },
+      {
+        "order": 92,
+        "status": 200,
+        "started": 268126.6487614,
+        "finished": 268126.7215581
+      }
+    ],
+    "quants": [
+      {
+        "id": 216,
+        "location_id": 5,
+        "quantity": "8.00",
+        "reserved_quantity": "8.00",
+        "company_id": 1
+      },
+      {
+        "id": 217,
+        "location_id": 11,
+        "quantity": "-8.00",
+        "reserved_quantity": "0.00",
+        "company_id": 1
+      }
+    ],
+    "moves": [
+      {
+        "id": 227,
+        "state": "done",
+        "product_uom_qty": "8.00",
+        "quantity": "8.00",
+        "picking_id": null
+      },
+      {
+        "id": 228,
+        "state": "assigned",
+        "product_uom_qty": "5.00",
+        "quantity": "5.00",
+        "picking_id": 142
+      },
+      {
+        "id": 229,
+        "state": "partially_available",
+        "product_uom_qty": "5.00",
+        "quantity": "3.00",
+        "picking_id": 143
+      }
+    ]
+  },
+  {
+    "mode": "parallel",
+    "product_id": 87,
+    "orders": [
+      93,
+      94
+    ],
+    "stock": [
+      8.0,
+      10.0
+    ],
+    "requests": [
+      {
+        "order": 93,
+        "status": 200,
+        "started": 268127.0357384,
+        "finished": 268127.1696416
+      },
+      {
+        "order": 94,
+        "status": 200,
+        "started": 268127.0352385,
+        "finished": 268127.1695343
+      }
+    ],
+    "quants": [
+      {
+        "id": 218,
+        "location_id": 5,
+        "quantity": "8.00",
+        "reserved_quantity": "5.00",
+        "company_id": 1
+      },
+      {
+        "id": 219,
+        "location_id": 11,
+        "quantity": "-8.00",
+        "reserved_quantity": "0.00",
+        "company_id": 1
+      },
+      {
+        "id": 220,
+        "location_id": 5,
+        "quantity": null,
+        "reserved_quantity": "5.00",
+        "company_id": 1
+      }
+    ],
+    "moves": [
+      {
+        "id": 230,
+        "state": "done",
+        "product_uom_qty": "8.00",
+        "quantity": "8.00",
+        "picking_id": null
+      },
+      {
+        "id": 231,
+        "state": "assigned",
+        "product_uom_qty": "5.00",
+        "quantity": "5.00",
+        "picking_id": 144
+      },
+      {
+        "id": 232,
+        "state": "assigned",
+        "product_uom_qty": "5.00",
+        "quantity": "5.00",
+        "picking_id": 145
+      }
+    ]
+  },
+  {
+    "mode": "parallel",
+    "product_id": 88,
+    "orders": [
+      95,
+      96
+    ],
+    "stock": [
+      8.0,
+      10.0
+    ],
+    "requests": [
+      {
+        "order": 95,
+        "status": 200,
+        "started": 268127.4956734,
+        "finished": 268127.6176592
+      },
+      {
+        "order": 96,
+        "status": 200,
+        "started": 268127.4952679,
+        "finished": 268127.6175665
+      }
+    ],
+    "quants": [
+      {
+        "id": 221,
+        "location_id": 5,
+        "quantity": "8.00",
+        "reserved_quantity": "5.00",
+        "company_id": 1
+      },
+      {
+        "id": 222,
+        "location_id": 11,
+        "quantity": "-8.00",
+        "reserved_quantity": "0.00",
+        "company_id": 1
+      },
+      {
+        "id": 223,
+        "location_id": 5,
+        "quantity": null,
+        "reserved_quantity": "5.00",
+        "company_id": 1
+      }
+    ],
+    "moves": [
+      {
+        "id": 233,
+        "state": "done",
+        "product_uom_qty": "8.00",
+        "quantity": "8.00",
+        "picking_id": null
+      },
+      {
+        "id": 234,
+        "state": "assigned",
+        "product_uom_qty": "5.00",
+        "quantity": "5.00",
+        "picking_id": 146
+      },
+      {
+        "id": 235,
+        "state": "assigned",
+        "product_uom_qty": "5.00",
+        "quantity": "5.00",
+        "picking_id": 147
+      }
+    ]
+  },
+  {
+    "mode": "parallel",
+    "product_id": 89,
+    "orders": [
+      97,
+      98
+    ],
+    "stock": [
+      8.0,
+      10.0
+    ],
+    "requests": [
+      {
+        "order": 97,
+        "status": 200,
+        "started": 268127.9148951,
+        "finished": 268128.0389384
+      },
+      {
+        "order": 98,
+        "status": 200,
+        "started": 268127.9144726,
+        "finished": 268128.0386294
+      }
+    ],
+    "quants": [
+      {
+        "id": 224,
+        "location_id": 5,
+        "quantity": "8.00",
+        "reserved_quantity": "5.00",
+        "company_id": 1
+      },
+      {
+        "id": 225,
+        "location_id": 11,
+        "quantity": "-8.00",
+        "reserved_quantity": "0.00",
+        "company_id": 1
+      },
+      {
+        "id": 226,
+        "location_id": 5,
+        "quantity": null,
+        "reserved_quantity": "5.00",
+        "company_id": 1
+      }
+    ],
+    "moves": [
+      {
+        "id": 236,
+        "state": "done",
+        "product_uom_qty": "8.00",
+        "quantity": "8.00",
+        "picking_id": null
+      },
+      {
+        "id": 237,
+        "state": "assigned",
+        "product_uom_qty": "5.00",
+        "quantity": "5.00",
+        "picking_id": 148
+      },
+      {
+        "id": 238,
+        "state": "assigned",
+        "product_uom_qty": "5.00",
+        "quantity": "5.00",
+        "picking_id": 149
+      }
+    ]
+  }
+]
