@@ -1,0 +1,42 @@
+name: Odoo business workflow QA
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  business:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: pip
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Initialize clean Community database
+        run: python scripts/lab.py init
+      - name: Prepare synthetic users and accounting
+        run: python scripts/lab.py seed
+      - name: Run unit API SQL and browser tests
+        run: python -m pytest -q --browser chromium --junitxml=reports/junit.xml
+      - name: Reproduce business case and export safe evidence
+        run: python scripts/run_demo.py --output-dir reports/demo
+      - name: Upload this run's results only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: business-qa-results
+          path: |
+            reports/junit.xml
+            reports/demo/business-run.json
+            reports/ui/*.png
+          if-no-files-found: warn
+      - name: Stop the dedicated lab
+        if: always()
+        run: python scripts/lab.py stop
