@@ -1,0 +1,523 @@
+{
+  "execution": "interactive browser UI; not owner personal manual execution",
+  "preparation": {
+    "prepared_at_utc": "2026-12-08T16:03:20.028248+00:00",
+    "product_id": 109,
+    "product_name": "QA-UI-768b6910",
+    "partner_name": "QA Synthetic Customer",
+    "initial_stock": 8,
+    "price": 1000,
+    "currency": "USD",
+    "invoice_policy": "delivery",
+    "taxes": "none",
+    "preparation_method": "API inventory adjustment and independent SQL; no order created",
+    "owner_personal_manual_execution": "Not run"
+  },
+  "checkpoints": [
+    {
+      "captured_at_utc": "2026-12-08T16:08:02.382297+00:00",
+      "stage": "order_created",
+      "business_actions": "interactive browser UI",
+      "actor": "qa_sales",
+      "read_back": "operator API plus independent read-only SQL",
+      "order": {
+        "id": 122,
+        "name": "S00122",
+        "state": "draft",
+        "order_line": [
+          122
+        ],
+        "picking_ids": [],
+        "invoice_ids": [],
+        "user_id": [
+          6,
+          "QA Sales"
+        ]
+      },
+      "line": {
+        "id": 122,
+        "product_id": [
+          109,
+          "QA-UI-768b6910"
+        ],
+        "product_uom_qty": 5.0,
+        "qty_delivered": 0.0,
+        "qty_invoiced": 0.0
+      },
+      "stock": {
+        "on_hand": "8.00",
+        "reserved": "0.00"
+      },
+      "documents": [],
+      "stock_moves": [
+        {
+          "id": 289,
+          "picking_id": null,
+          "state": "done",
+          "product_uom_qty": "8.00",
+          "quantity": "8.00",
+          "origin_returned_move_id": null
+        }
+      ],
+      "result": "passed",
+      "owner_personal_manual_execution": "Not run"
+    },
+    {
+      "captured_at_utc": "2026-12-08T16:09:43.740978+00:00",
+      "stage": "order_confirmed",
+      "business_actions": "interactive browser UI",
+      "actor": "qa_sales",
+      "read_back": "operator API plus independent read-only SQL",
+      "order": {
+        "id": 122,
+        "name": "S00122",
+        "state": "sale",
+        "order_line": [
+          122
+        ],
+        "picking_ids": [
+          181
+        ],
+        "invoice_ids": [],
+        "user_id": [
+          6,
+          "QA Sales"
+        ]
+      },
+      "line": {
+        "id": 122,
+        "product_id": [
+          109,
+          "QA-UI-768b6910"
+        ],
+        "product_uom_qty": 5.0,
+        "qty_delivered": 0.0,
+        "qty_invoiced": 0.0
+      },
+      "stock": {
+        "on_hand": "8.00",
+        "reserved": "5.00"
+      },
+      "documents": [],
+      "stock_moves": [
+        {
+          "id": 289,
+          "picking_id": null,
+          "state": "done",
+          "product_uom_qty": "8.00",
+          "quantity": "8.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 290,
+          "picking_id": 181,
+          "state": "assigned",
+          "product_uom_qty": "5.00",
+          "quantity": "5.00",
+          "origin_returned_move_id": null
+        }
+      ],
+      "result": "passed",
+      "owner_personal_manual_execution": "Not run"
+    },
+    {
+      "captured_at_utc": "2026-12-08T16:14:04.510955+00:00",
+      "stage": "partial_delivery",
+      "business_actions": "interactive browser UI",
+      "actor": "qa_warehouse",
+      "read_back": "operator API plus independent read-only SQL",
+      "order": {
+        "id": 122,
+        "name": "S00122",
+        "state": "sale",
+        "order_line": [
+          122
+        ],
+        "picking_ids": [
+          182,
+          181
+        ],
+        "invoice_ids": [],
+        "user_id": [
+          6,
+          "QA Sales"
+        ]
+      },
+      "line": {
+        "id": 122,
+        "product_id": [
+          109,
+          "QA-UI-768b6910"
+        ],
+        "product_uom_qty": 5.0,
+        "qty_delivered": 3.0,
+        "qty_invoiced": 0.0
+      },
+      "stock": {
+        "on_hand": "5.00",
+        "reserved": "2.00"
+      },
+      "documents": [],
+      "stock_moves": [
+        {
+          "id": 289,
+          "picking_id": null,
+          "state": "done",
+          "product_uom_qty": "8.00",
+          "quantity": "8.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 290,
+          "picking_id": 181,
+          "state": "done",
+          "product_uom_qty": "3.00",
+          "quantity": "3.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 291,
+          "picking_id": 182,
+          "state": "assigned",
+          "product_uom_qty": "2.00",
+          "quantity": "2.00",
+          "origin_returned_move_id": null
+        }
+      ],
+      "result": "passed",
+      "owner_personal_manual_execution": "Not run"
+    },
+    {
+      "captured_at_utc": "2026-12-08T16:15:13.189923+00:00",
+      "stage": "backorder_cancelled",
+      "business_actions": "interactive browser UI",
+      "actor": "qa_warehouse",
+      "read_back": "operator API plus independent read-only SQL",
+      "order": {
+        "id": 122,
+        "name": "S00122",
+        "state": "sale",
+        "order_line": [
+          122
+        ],
+        "picking_ids": [
+          182,
+          181
+        ],
+        "invoice_ids": [],
+        "user_id": [
+          6,
+          "QA Sales"
+        ]
+      },
+      "line": {
+        "id": 122,
+        "product_id": [
+          109,
+          "QA-UI-768b6910"
+        ],
+        "product_uom_qty": 5.0,
+        "qty_delivered": 3.0,
+        "qty_invoiced": 0.0
+      },
+      "stock": {
+        "on_hand": "5.00",
+        "reserved": "0.00"
+      },
+      "documents": [],
+      "stock_moves": [
+        {
+          "id": 289,
+          "picking_id": null,
+          "state": "done",
+          "product_uom_qty": "8.00",
+          "quantity": "8.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 290,
+          "picking_id": 181,
+          "state": "done",
+          "product_uom_qty": "3.00",
+          "quantity": "3.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 291,
+          "picking_id": 182,
+          "state": "cancel",
+          "product_uom_qty": "2.00",
+          "quantity": "0.00",
+          "origin_returned_move_id": null
+        }
+      ],
+      "result": "passed",
+      "owner_personal_manual_execution": "Not run"
+    },
+    {
+      "captured_at_utc": "2026-12-08T19:24:03.744701+00:00",
+      "stage": "invoice_posted",
+      "business_actions": "interactive browser UI",
+      "actor": "qa_accountant",
+      "read_back": "operator API plus independent read-only SQL",
+      "order": {
+        "id": 122,
+        "name": "S00122",
+        "state": "sale",
+        "order_line": [
+          122
+        ],
+        "picking_ids": [
+          182,
+          181
+        ],
+        "invoice_ids": [
+          60
+        ],
+        "user_id": [
+          6,
+          "QA Sales"
+        ]
+      },
+      "line": {
+        "id": 122,
+        "product_id": [
+          109,
+          "QA-UI-768b6910"
+        ],
+        "product_uom_qty": 5.0,
+        "qty_delivered": 3.0,
+        "qty_invoiced": 3.0
+      },
+      "stock": {
+        "on_hand": "5.00",
+        "reserved": "0.00"
+      },
+      "documents": [
+        {
+          "id": 60,
+          "name": "INV/2026/00037",
+          "move_type": "out_invoice",
+          "state": "posted",
+          "amount_total": "3000.00",
+          "amount_residual": "3000.00",
+          "reversed_entry_id": null
+        }
+      ],
+      "stock_moves": [
+        {
+          "id": 289,
+          "picking_id": null,
+          "state": "done",
+          "product_uom_qty": "8.00",
+          "quantity": "8.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 290,
+          "picking_id": 181,
+          "state": "done",
+          "product_uom_qty": "3.00",
+          "quantity": "3.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 291,
+          "picking_id": 182,
+          "state": "cancel",
+          "product_uom_qty": "2.00",
+          "quantity": "0.00",
+          "origin_returned_move_id": null
+        }
+      ],
+      "result": "passed",
+      "owner_personal_manual_execution": "Not run"
+    },
+    {
+      "captured_at_utc": "2026-12-08T19:27:24.640946+00:00",
+      "stage": "goods_returned",
+      "business_actions": "interactive browser UI",
+      "actor": "qa_warehouse",
+      "read_back": "operator API plus independent read-only SQL",
+      "order": {
+        "id": 122,
+        "name": "S00122",
+        "state": "sale",
+        "order_line": [
+          122
+        ],
+        "picking_ids": [
+          182,
+          181,
+          183
+        ],
+        "invoice_ids": [
+          60
+        ],
+        "user_id": [
+          6,
+          "QA Sales"
+        ]
+      },
+      "line": {
+        "id": 122,
+        "product_id": [
+          109,
+          "QA-UI-768b6910"
+        ],
+        "product_uom_qty": 5.0,
+        "qty_delivered": 2.0,
+        "qty_invoiced": 3.0
+      },
+      "stock": {
+        "on_hand": "6.00",
+        "reserved": "0.00"
+      },
+      "documents": [
+        {
+          "id": 60,
+          "name": "INV/2026/00037",
+          "move_type": "out_invoice",
+          "state": "posted",
+          "amount_total": "3000.00",
+          "amount_residual": "3000.00",
+          "reversed_entry_id": null
+        }
+      ],
+      "stock_moves": [
+        {
+          "id": 289,
+          "picking_id": null,
+          "state": "done",
+          "product_uom_qty": "8.00",
+          "quantity": "8.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 290,
+          "picking_id": 181,
+          "state": "done",
+          "product_uom_qty": "3.00",
+          "quantity": "3.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 291,
+          "picking_id": 182,
+          "state": "cancel",
+          "product_uom_qty": "2.00",
+          "quantity": "0.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 292,
+          "picking_id": 183,
+          "state": "done",
+          "product_uom_qty": "1.00",
+          "quantity": "1.00",
+          "origin_returned_move_id": 290
+        }
+      ],
+      "result": "passed",
+      "owner_personal_manual_execution": "Not run"
+    },
+    {
+      "captured_at_utc": "2026-12-08T19:29:40.390908+00:00",
+      "stage": "credit_posted",
+      "business_actions": "interactive browser UI",
+      "actor": "qa_accountant",
+      "read_back": "operator API plus independent read-only SQL",
+      "order": {
+        "id": 122,
+        "name": "S00122",
+        "state": "sale",
+        "order_line": [
+          122
+        ],
+        "picking_ids": [
+          182,
+          181,
+          183
+        ],
+        "invoice_ids": [
+          61,
+          60
+        ],
+        "user_id": [
+          6,
+          "QA Sales"
+        ]
+      },
+      "line": {
+        "id": 122,
+        "product_id": [
+          109,
+          "QA-UI-768b6910"
+        ],
+        "product_uom_qty": 5.0,
+        "qty_delivered": 2.0,
+        "qty_invoiced": 2.0
+      },
+      "stock": {
+        "on_hand": "6.00",
+        "reserved": "0.00"
+      },
+      "documents": [
+        {
+          "id": 60,
+          "name": "INV/2026/00037",
+          "move_type": "out_invoice",
+          "state": "posted",
+          "amount_total": "3000.00",
+          "amount_residual": "2000.00",
+          "reversed_entry_id": null
+        },
+        {
+          "id": 61,
+          "name": "RINV/2026/00001",
+          "move_type": "out_refund",
+          "state": "posted",
+          "amount_total": "1000.00",
+          "amount_residual": "0.00",
+          "reversed_entry_id": 60
+        }
+      ],
+      "stock_moves": [
+        {
+          "id": 289,
+          "picking_id": null,
+          "state": "done",
+          "product_uom_qty": "8.00",
+          "quantity": "8.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 290,
+          "picking_id": 181,
+          "state": "done",
+          "product_uom_qty": "3.00",
+          "quantity": "3.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 291,
+          "picking_id": 182,
+          "state": "cancel",
+          "product_uom_qty": "2.00",
+          "quantity": "0.00",
+          "origin_returned_move_id": null
+        },
+        {
+          "id": 292,
+          "picking_id": 183,
+          "state": "done",
+          "product_uom_qty": "1.00",
+          "quantity": "1.00",
+          "origin_returned_move_id": 290
+        }
+      ],
+      "result": "passed",
+      "owner_personal_manual_execution": "Not run"
+    }
+  ]
+}
